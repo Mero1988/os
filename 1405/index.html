@@ -1,20 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="../Cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Exlpo | 14.05</title>
 <script>
-var appCache = window.applicationCache;
+(function () {
+  var appCache = window.applicationCache;
+  var cachePage = "../cache.html";
 
-if (appCache.status === 0) {
-    window.location.replace("cache.html");
-}
+  if (!appCache) return;
 
-appCache.addEventListener("updateready", function () {
-    appCache.swapCache();
-    window.location.replace("cache.html");
-});
+  function goCache() {
+    if (!sessionStorage.getItem("exlpo1405_cache_redirected")) {
+      try { sessionStorage.setItem("exlpo1405_cache_redirected", "1"); } catch (e) {}
+      window.location.replace(cachePage);
+    }
+  }
+
+  // First visit (UNCACHED) or active download -> go to cache page automatically
+  if (appCache.status === appCache.UNCACHED || appCache.status === appCache.DOWNLOADING) {
+    goCache();
+  }
+
+  appCache.addEventListener("checking", function () {
+    if (appCache.status === appCache.UNCACHED) goCache();
+  }, false);
+
+  appCache.addEventListener("downloading", function () {
+    goCache();
+  }, false);
+
+  appCache.addEventListener("updateready", function () {
+    try { appCache.swapCache(); } catch (e) {}
+    try { sessionStorage.removeItem("exlpo1405_cache_redirected"); } catch (e) {}
+    window.location.replace(cachePage);
+  }, false);
+
+  appCache.addEventListener("cached", function () {
+    try { sessionStorage.removeItem("exlpo1405_cache_redirected"); } catch (e) {}
+  }, false);
+})();
 </script>
 <style>
 *{box-sizing:border-box}
