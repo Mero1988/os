@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جاري حفظ الكاش - تهكير اسامة الملوانى</title>
+<title>جاري حفظ الكاش...</title>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -90,7 +90,7 @@
   <div id="status">جاري التحقق من ملفات الكاش...</div>
   <div class="progress-wrap"><div id="bar"></div></div>
   <div id="pct">0%</div>
-  <div id="details">يرجى الانتظار وعدم إغلاق المتصفح</div>
+  <div id="details">الصفحات: index | 1404 | 1405 | g2all</div>
   <div class="footer">ياسر الدولي 01067640138 | 01093717070 / اســــامة الملوانى</div>
 </div>
 
@@ -101,8 +101,8 @@
   var detailsEl = document.getElementById("details");
   var pctEl = document.getElementById("pct");
   var barEl = document.getElementById("bar");
-  var totalFiles = 0;
   var loadedFiles = 0;
+  var totalFiles = 6; // index.html, cache.html, BG_2.jpg, 1404, 1405, g2all
   var redirected = false;
 
   function setProgress(val) {
@@ -121,7 +121,7 @@
 
   if (!cache) {
     statusEl.textContent = "المتصفح لا يدعم AppCache، جاري الفتح...";
-    goIndex(500);
+    goIndex(600);
     return;
   }
 
@@ -139,9 +139,8 @@
       setProgress((e.loaded / e.total) * 100);
       detailsEl.textContent = "تم تحميل " + e.loaded + " من " + e.total;
     } else {
-      totalFiles = Math.max(totalFiles, loadedFiles + 1);
       setProgress((loadedFiles / totalFiles) * 95);
-      detailsEl.textContent = "عدد الملفات المحمّلة: " + loadedFiles;
+      detailsEl.textContent = "عدد الملفات المحمّلة: " + loadedFiles + " من " + totalFiles;
     }
   }, false);
 
@@ -168,9 +167,9 @@
   }, false);
 
   cache.addEventListener("error", function () {
-    statusEl.textContent = "تعذر إكمال الكاش (تحقق من Cache.manifest أو الاتصال)";
-    detailsEl.textContent = "جاري فتح الصفحة الرئيسية...";
-    goIndex(1500);
+    statusEl.textContent = "تعذر إكمال الكاش (status=" + cache.status + ")";
+    detailsEl.textContent = "تأكد من وجود جميع الملفات داخل Cache.manifest بنفس حالة الأحرف";
+    goIndex(1800);
   }, false);
 
   cache.addEventListener("obsolete", function () {
