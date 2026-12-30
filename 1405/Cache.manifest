@@ -1,10 +1,10 @@
 CACHE MANIFEST
-# Exlpo PS4 14.05 - offline-cache-rev-4
+# Exlpo PS4 14.05 - offline-cache-rev-5
 
 CACHE:
-BG_2.jpg
 index.html
 cache.html
+BG_2.jpg
 f.ttf
 goldhen.bin
 main.js
