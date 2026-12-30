@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تهكير اسامة الملوانى لـ PS4 (إصدارات 5.05 - 14.05) و PS5 (إصدارات 3.xx - 14.42)</title>
+<script>
+var appCache = window.applicationCache;
+
+if (appCache) {
+  if (appCache.status === appCache.UNCACHED || appCache.status === appCache.DOWNLOADING) {
+    window.location.replace("cache.html");
+  }
+  appCache.addEventListener("updateready", function () {
+    try { appCache.swapCache(); } catch (e) {}
+    window.location.replace("cache.html");
+  });
+}
+</script>
 <style>
 body {
   position:relative;
@@ -36,7 +49,7 @@ button:hover {
 }
 .page-title { font-size:25px; text-align:center; color:yellow; text-shadow:4px 4px 4px black; margin:8px 0 12px; }
 .host-menu { text-align:center; max-width:1250px; margin:0 auto; }
- .platform-menu { text-align:center; max-width:900px; margin:55px auto 0; }
+.platform-menu { text-align:center; max-width:900px; margin:55px auto 0; }
 .platform-menu button { width:300px; min-height:110px; font-size:34px; color:yellow; }
 .platform-menu button small { display:block; font-size:20px; color:#A8F0AE; margin-top:8px; }
 .ps4-interface { max-width:1250px; margin:0 auto; }
@@ -80,7 +93,6 @@ button:hover {
     flex-basis: 100%;
     height: 0;
 }
-
 </style>
 <script>
 function showDate() {
@@ -117,8 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
   showDate();
   setInterval(showDate, 1000);
 
-  // Show the hovered item's description in the existing Status line.
-  // Event delegation also covers links inside firmware groups.
   document.addEventListener('mouseover', (event) => {
     const item = event.target.closest('[data-description]');
     if (item) {
@@ -155,7 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <div id="main-menu" class="host-menu">
   <div class="section-title">أدوات سريعة</div>
   <div class="quick-tools"><a href="copych/index.html" class="host-link" data-description="نسخ الشفرات لإصدارات 505 و 672 و 702 و 755 و 900"><button class="host-button" style="color:yellow"><b>نسخ الشفرات</b></button></a>
-<!--<a href="https://karo218.ir/espweb/index.html" class="host-link" data-description="Karo WEB ESP For 505 &amp; 672 &amp; 702 &amp; 755 &amp; 900"><button class="host-button" style="color:green"><b>WEB ESP</b></button></a>-->
 <a href="http://karo218.ir/plsender/index.html" class="host-link" data-description="مرسل بايلود PS4 لإصدارات (4.xx - 14.05)"><button class="host-button" style="color:green"><b>مرسل البايلود</b></button></a>
 <a href="binloader/index.html" class="host-link" data-description="محمل Bin لإصدارات 505 و 672 و 702 و 755 و 900"><button class="host-button" style="color:yellow"><b>محمل Bin</b></button></a></div>
   <div class="section-title">مجموعات الإصدارات</div>
@@ -184,7 +193,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <a href="restore2/index.html" class="host-link" data-description="استعادة PS4Trainer أوفلاين للمستخدمين بواسطة Karo لإصدارات 505 و 672 و 702 و 755 و 900"><button class="host-button" style="width:300px;height:50px;font-size:22px;text-align:center;color:yellow"><b>استعادة PS4Trainer أوفلاين</b></button></a>
 <a href="http://karo218.ir/esp/index.html" class="host-link" data-description="استعادة تهكيرات ESP (ps4trainer+goldhen+webrte+binloader) لجميع الإصدارات"><button class="host-button" style="width:300px;height:50px;font-size:22px;text-align:center;color:yellow"><b>استعادة تهكيرات ESP</b></button></a></div>
 </div>
-
 
 <section id="fw-5.05" class="group-page" hidden>
   <button class="host-button back-button" onclick="showMain()"><b>العودة للقائمة</b></button>
@@ -234,8 +242,8 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 
 <div class="content">
-  <span class="yellow">ياسر الدولي 0106764013
-  <span class="hue"> 01093717070/ اســــامة الملوانى</span>
+  <span class="yellow">ياسر الدولي 01067640138</span>
+  <span class="hue">01093717070 / اســــامة الملوانى</span>
 </div>
 </body>
 </html>
