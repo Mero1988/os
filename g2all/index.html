@@ -1,26 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl" manifest="Cache.manifest">
 <head>
-<title>مضيف اسامة الملوانى لـ PS4 (إصدارا2 5.05 - 14.02) و FW</title>
+<meta charset="utf-8">
+<title>مضيف اسامة الملوانى لـ PS4 (إصدارات 5.05 - 14.02) و FW</title>
 <script>
-      var appCache = window.applicationCache;
+(function () {
+  var appCache = window.applicationCache;
+  if (!appCache) return;
 
-      if (appCache.status === 0) {
-          window.location.replace("cache.html");
+  if (appCache.status === appCache.UNCACHED || appCache.status === appCache.DOWNLOADING) {
+    try {
+      if (!sessionStorage.getItem("g2all_cache_go")) {
+        sessionStorage.setItem("g2all_cache_go", "1");
+        window.location.replace("cache.html");
       }
+    } catch (e) {
+      window.location.replace("cache.html");
+    }
+  }
 
-      appCache.addEventListener("updateready", function () {
-          appCache.swapCache();
-          window.location.replace("cache.html");
-      });
+  appCache.addEventListener("updateready", function () {
+    try { appCache.swapCache(); } catch (e) {}
+    try { sessionStorage.removeItem("g2all_cache_go"); } catch (e) {}
+    window.location.replace("cache.html");
+  }, false);
+
+  appCache.addEventListener("cached", function () {
+    try { sessionStorage.removeItem("g2all_cache_go"); } catch (e) {}
+  }, false);
+})();
 </script>
 <style>
-html,body{margin:0;width:100%;height:100%;background:#111 url('BG_2.jpeg') center center / 100% 100% no-repeat;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden;}
+html,body{margin:0;width:100%;height:100%;background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden;}
 body{display:flex;align-items:center;justify-content:center;}
+#bg-layer{position:fixed;inset:0;width:100vw;height:100vh;object-fit:fill;z-index:-1;pointer-events:none;}
 #cache-box{width:min(760px,88vw);text-align:center;}
 h1{margin:0 0 8px;font-size:clamp(20px,5vw,30px);font-weight:800;}
 #Header,#footer{display:block}
-body.quiet{display:grid;grid-template-rows:auto 1fr auto;width:100%;height:100vh;padding:0;margin:0;overflow:hidden;align-items:stretch;justify-content:stretch;background:#0c0c0f url('BG_2.jpeg') center center / 100% 100% no-repeat;color:#fff;font-family:Arial,sans-serif}
+body.quiet{display:grid;grid-template-rows:auto 1fr auto;width:100%;height:100vh;padding:0;margin:0;overflow:hidden;align-items:stretch;justify-content:stretch;background:transparent;color:#fff;font-family:Arial,sans-serif}
 body.quiet #Header{display:block;padding:.5rem;text-align:center;background:rgba(0,0,0,0.45)}
 body.quiet #Header h1{display:block;margin:.5rem 0;color:#fff;font-size:2rem;font-weight:bold;text-shadow:2px 2px 6px #000}
 body.quiet #Header p{margin:.25rem 0;color:#ccc;font-size:1rem;text-shadow:2px 2px 4px #000}
@@ -31,69 +48,70 @@ footer{position:fixed;bottom:0;left:0;right:0;padding:13px 8px;text-align:center
 </style>
 </head>
 <body class="quiet">
+<img id="bg-layer" src="BG_2.jpg" alt="">
 <div id="Header">
-  <h1>مضيف اسامة الملوانى لـ PS4 (إصدارات 5.05 - 14.02) و </h1>
+  <h1>مضيف اسامة الملوانى لـ PS4 (إصدارات 5.05 - 14.02)</h1>
   <p>PlayStation 4 WebKit &amp; Kernel Exploit Host</p>
 </div>
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1]:"Unknown";
+var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
+function getMsgsEl() {
+  return document.getElementById("msgs");
+}
+
 function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+  var msgsEl = getMsgsEl();
+  if (msgsEl) msgsEl.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
 }
 
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.02";
-    });
+  document.addEventListener("DOMContentLoaded", function () {
+    var msgsEl = getMsgsEl();
+    if (msgsEl) msgsEl.innerHTML = "Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.02";
+  });
 } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-		else if (fwNum === 6.72) {
-		progress.innerHTML = "Loading GoldHEN v2.4b18.14 ...";
-		LoadedMSG = "GoldHEN v2.4b18.14 Loaded ✔";
-		PLfile = "payload.bin";
-	
-		var script = document.createElement('script');
-		script.src = "672.js";
-	
-		script.onload = function () {
-			try {
-				jailbreak672();
-			} catch (error) {
-				window.log("Exploit error: " + error, "red");
-			}
-		};
-	
-		script.onerror = onScriptError;
-		document.head.appendChild(script);
-		}
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-    }
+  if (fwNum == 5.05 || fwNum == 5.07) {
+    var script = document.createElement("script");
+    script.src = "505/exploit.js";
+    script.onerror = onScriptError;
+    document.head.appendChild(script);
+  } else if (fwNum === 6.72) {
+    var LoadedMSG = "GoldHEN v2.4b18.14 Loaded ✔";
+    var PLfile = "payload.bin";
+    var msgsEl = getMsgsEl();
+    if (msgsEl) msgsEl.innerHTML = "Loading GoldHEN v2.4b18.14 ...";
+
+    var script672 = document.createElement("script");
+    script672.src = "672.js";
+    script672.onload = function () {
+      try {
+        if (typeof jailbreak672 === "function") jailbreak672();
+      } catch (error) {
+        if (typeof window.log === "function") window.log("Exploit error: " + error, "red");
+      }
+    };
+    script672.onerror = onScriptError;
+    document.head.appendChild(script672);
+  } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+    var script700 = document.createElement("script");
+    script700.type = "module";
+    script700.src = "700/alert.js";
+    script700.onerror = onScriptError;
+    document.head.appendChild(script700);
+  } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+    var script900 = document.createElement("script");
+    script900.src = "wobkot/main.js";
+    script900.onerror = onScriptError;
+    document.head.appendChild(script900);
+  }
+}
 </script>
-<h1 id=msgs style="font-size:30px;margin-top:77px;margin-bottom:455px;">Loading... Please Wait</h1>
+<h1 id="msgs" style="font-size:30px;margin-top:77px;margin-bottom:455px;">Loading... Please Wait</h1>
 <footer>Designed by PrinceMero</footer>
-<script>
-</script>
 </body>
 </html>

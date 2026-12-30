@@ -1,8 +1,9 @@
+<!doctype html>
 <html lang="en" manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karo Host Auto Exploit GoldHen PS4 5.05 & 6.72 & (7.XX - 14.02) FW Cache</title>
+<title>Karo Host Auto Exploit GoldHen PS4 5.05 &amp; 6.72 &amp; (7.XX - 14.02) FW Cache</title>
 <style>
 html,body{
     margin:0;
@@ -12,6 +13,23 @@ html,body{
     color:#fff;
     font-family:Arial,Helvetica,sans-serif;
     overflow:hidden;
+    position:relative;
+}
+#bg-layer{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    object-fit:fill;
+    z-index:0;
+    pointer-events:none;
+}
+#bg-dim{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.62);
+    z-index:0;
+    pointer-events:none;
 }
 body{
     display:flex;
@@ -19,8 +37,14 @@ body{
     justify-content:center;
 }
 #cache-box{
+    position:relative;
+    z-index:1;
     width:min(760px,88vw);
     text-align:center;
+    background:rgba(17,17,17,0.72);
+    padding:28px 24px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,0.16);
 }
 h1{
     margin:0 0 8px;
@@ -29,7 +53,7 @@ h1{
 }
 #subtitle{
     margin:0 0 28px;
-    color:#8f9198;
+    color:#b5b8c2;
     font-weight:700;
 }
 #status{
@@ -39,7 +63,7 @@ h1{
 }
 #detail{
     min-height:20px;
-    color:#6f7076;
+    color:#c7cad4;
     font-size:.9rem;
 }
 .bar{
@@ -76,6 +100,8 @@ h1{
 </style>
 </head>
 <body>
+<img id="bg-layer" src="BG_2.jpg" alt="">
+<div id="bg-dim"></div>
 <div id="cache-box">
     <h1>Karo Host Auto Exploit GoldHen 2 ALL</h1>
     <p id="subtitle">Cache</p>
@@ -94,6 +120,12 @@ h1{
     var status = document.getElementById("status");
     var detail = document.getElementById("detail");
     var finished = false;
+    var expectedFiles = 38;
+    var progressCount = 0;
+
+    function clearGuard(){
+        try { sessionStorage.removeItem("g2all_cache_go"); } catch (e) {}
+    }
 
     function setProgress(p, msg, info) {
         p = Math.max(0, Math.min(100, p));
@@ -106,6 +138,7 @@ h1{
     function finish(msg, info) {
         if (finished) return;
         finished = true;
+        clearGuard();
         setProgress(100, msg, info || "Opening Home PS4...");
         window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
     }
@@ -116,18 +149,21 @@ h1{
     }
 
     app.addEventListener("checking", function(){
+        progressCount = 0;
         setProgress(0, "Checking cache...", "Checking the manifest version");
     }, false);
 
     app.addEventListener("downloading", function(){
+        progressCount = 0;
         setProgress(0, "Caching files...", "Downloading required host files");
     }, false);
 
     app.addEventListener("progress", function(e){
-        var total = e.total || 0;
-        var loaded = e.loaded || 0;
-        var p = total ? Math.floor((loaded / total) * 100) : 0;
-        setProgress(p, "Caching: " + p + "%", loaded + " / " + total + " resources");
+        progressCount++;
+        var total = (e && e.total) ? e.total : expectedFiles;
+        var loaded = (e && typeof e.loaded === "number" && e.loaded > 0) ? e.loaded : progressCount;
+        var p = total ? Math.floor((Math.min(loaded, total) / total) * 100) : 0;
+        setProgress(p, "Caching: " + p + "%", Math.min(loaded, total) + " / " + total + " resources");
     }, false);
 
     app.addEventListener("cached", function(){
@@ -152,6 +188,7 @@ h1{
     }, false);
 
     app.addEventListener("obsolete", function(){
+        clearGuard();
         setProgress(0, "Cache is obsolete", "Reload the host to create a fresh cache");
     }, false);
 
