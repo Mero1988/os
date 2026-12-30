@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جاري حفظ الكاش - تهكير اسامة الملوانى</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #1A1920;
+    color: #FFFFFF;
+    font-family: "Times New Roman", Times, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  #bg-layer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: fill;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .cache-box {
+    width: min(680px, 92vw);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.72);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 22px;
+    padding: 32px 24px;
+    box-shadow: 0 5px 35px rgba(0, 0, 0, 0.85);
+  }
+  .title {
+    color: yellow;
+    font-size: 26px;
+    text-shadow: 3px 3px 5px #000;
+    margin: 0 0 14px;
+  }
+  #status {
+    color: #FFFFFF;
+    font-size: 23px;
+    margin-bottom: 16px;
+    text-shadow: 2px 2px 4px #000;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  #bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00d2ff, #ffd000);
+    transition: width 0.25s ease;
+  }
+  #pct {
+    color: #A8F0AE;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 14px;
+  }
+  #details {
+    color: #ddd;
+    font-size: 16px;
+    min-height: 24px;
+    word-break: break-all;
+  }
+  .footer {
+    margin-top: 22px;
+    font-size: 17px;
+    color: yellow;
+  }
+</style>
+</head>
+<body>
+<img id="bg-layer" src="BG_2.jpg" alt="">
+<div class="cache-box">
+  <h1 class="title">تهكير اسامة الملوانى لـ PS4 و PS5</h1>
+  <div id="status">جاري التحقق من ملفات الكاش...</div>
+  <div class="progress-wrap"><div id="bar"></div></div>
+  <div id="pct">0%</div>
+  <div id="details">يرجى الانتظار وعدم إغلاق المتصفح</div>
+  <div class="footer">ياسر الدولي 01067640138 | 01093717070 / اســــامة الملوانى</div>
+</div>
+
+<script>
+(function () {
+  var cache = window.applicationCache;
+  var statusEl = document.getElementById("status");
+  var detailsEl = document.getElementById("details");
+  var pctEl = document.getElementById("pct");
+  var barEl = document.getElementById("bar");
+  var totalFiles = 0;
+  var loadedFiles = 0;
+  var redirected = false;
+
+  function setProgress(val) {
+    var clamped = Math.max(0, Math.min(100, Math.round(val)));
+    pctEl.textContent = clamped + "%";
+    barEl.style.width = clamped + "%";
+  }
+
+  function goIndex(delay) {
+    if (redirected) return;
+    redirected = true;
+    setTimeout(function () {
+      window.location.replace("index.html");
+    }, delay || 600);
+  }
+
+  if (!cache) {
+    statusEl.textContent = "المتصفح لا يدعم AppCache، جاري الفتح...";
+    goIndex(500);
+    return;
+  }
+
+  cache.addEventListener("checking", function () {
+    statusEl.textContent = "جاري فحص التحديثات...";
+  }, false);
+
+  cache.addEventListener("downloading", function () {
+    statusEl.textContent = "جاري تحميل وحفظ الملفات للعمل أوفلاين...";
+  }, false);
+
+  cache.addEventListener("progress", function (e) {
+    loadedFiles++;
+    if (e && e.lengthComputable && e.total > 0) {
+      setProgress((e.loaded / e.total) * 100);
+      detailsEl.textContent = "تم تحميل " + e.loaded + " من " + e.total;
+    } else {
+      totalFiles = Math.max(totalFiles, loadedFiles + 1);
+      setProgress((loadedFiles / totalFiles) * 95);
+      detailsEl.textContent = "عدد الملفات المحمّلة: " + loadedFiles;
+    }
+  }, false);
+
+  cache.addEventListener("cached", function () {
+    setProgress(100);
+    statusEl.textContent = "تم حفظ الكاش بنجاح ✔";
+    detailsEl.textContent = "جاري الانتقال إلى الصفحة الرئيسية...";
+    goIndex(900);
+  }, false);
+
+  cache.addEventListener("updateready", function () {
+    try { cache.swapCache(); } catch (e) {}
+    setProgress(100);
+    statusEl.textContent = "تم تحديث الكاش بنجاح ✔";
+    detailsEl.textContent = "جاري الانتقال إلى الصفحة الرئيسية...";
+    goIndex(900);
+  }, false);
+
+  cache.addEventListener("noupdate", function () {
+    setProgress(100);
+    statusEl.textContent = "الكاش محدّث بالفعل";
+    detailsEl.textContent = "جاري الانتقال إلى الصفحة الرئيسية...";
+    goIndex(400);
+  }, false);
+
+  cache.addEventListener("error", function () {
+    statusEl.textContent = "تعذر إكمال الكاش (تحقق من Cache.manifest أو الاتصال)";
+    detailsEl.textContent = "جاري فتح الصفحة الرئيسية...";
+    goIndex(1500);
+  }, false);
+
+  cache.addEventListener("obsolete", function () {
+    statusEl.textContent = "تم إيقاف الكاش القديم";
+    goIndex(700);
+  }, false);
+})();
+</script>
+</body>
+</html>
