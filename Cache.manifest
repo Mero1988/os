@@ -1,5 +1,6 @@
 CACHE MANIFEST
-# v1.1 - 2026-12-30
+# v1.0 - 2026-12-30
+
 CACHE:
 index.html
 cache.html
@@ -7,5 +8,6 @@ BG_2.jpg
 1404/index.html
 1405/index.html
 g2all/index.html
+
 NETWORK:
 *
