@@ -22,7 +22,7 @@
   appCache.addEventListener("updateready", function () {
     try { appCache.swapCache(); } catch (e) {}
     try { sessionStorage.removeItem("g2all_cache_go"); } catch (e) {}
-    window.location.replace("cache.html");
+    window.location.replace("cache.html?update=1");
   }, false);
 
   appCache.addEventListener("cached", function () {
@@ -64,9 +64,11 @@ function getMsgsEl() {
   return document.getElementById("msgs");
 }
 
-function onScriptError() {
-  var msgsEl = getMsgsEl();
-  if (msgsEl) msgsEl.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+function makeScriptErrorHandler(filePath) {
+  return function () {
+    var msgsEl = getMsgsEl();
+    if (msgsEl) msgsEl.innerHTML = "Content not Found (" + filePath + ") - Clear Browser Data and Re-Install Cache ...";
+  };
 }
 
 if (!isPS4) {
@@ -75,12 +77,12 @@ if (!isPS4) {
     if (msgsEl) msgsEl.innerHTML = "Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.02";
   });
 } else {
-  if (fwNum == 5.05 || fwNum == 5.07) {
+  if (fwVersion === "5.05" || fwVersion === "5.07") {
     var script = document.createElement("script");
     script.src = "505/exploit.js";
-    script.onerror = onScriptError;
+    script.onerror = makeScriptErrorHandler("505/exploit.js");
     document.head.appendChild(script);
-  } else if (fwNum === 6.72) {
+  } else if (fwVersion === "6.72") {
     var LoadedMSG = "GoldHEN v2.4b18.14 Loaded ✔";
     var PLfile = "payload.bin";
     var msgsEl = getMsgsEl();
@@ -95,18 +97,18 @@ if (!isPS4) {
         if (typeof window.log === "function") window.log("Exploit error: " + error, "red");
       }
     };
-    script672.onerror = onScriptError;
+    script672.onerror = makeScriptErrorHandler("672.js");
     document.head.appendChild(script672);
   } else if (fwNum >= 7.00 && fwNum <= 8.52) {
     var script700 = document.createElement("script");
     script700.type = "module";
     script700.src = "700/alert.js";
-    script700.onerror = onScriptError;
+    script700.onerror = makeScriptErrorHandler("700/alert.js");
     document.head.appendChild(script700);
   } else if (fwNum >= 9.00 && fwNum <= 14.02) {
     var script900 = document.createElement("script");
     script900.src = "wobkot/main.js";
-    script900.onerror = onScriptError;
+    script900.onerror = makeScriptErrorHandler("wobkot/main.js");
     document.head.appendChild(script900);
   }
 }
