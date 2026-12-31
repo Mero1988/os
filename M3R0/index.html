@@ -1,10 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
+<meta charset="utf-8">
 <title>PS4 [5.05] 7.00 - 14.05 FW GoldHEN Host by PrinceM3R0 أســــامة الملواني</title>
 <link rel="stylesheet" href="../style.css">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    background: #0d0f14;
+  }
+
+  #bg-layer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  #bg-dim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  h1, hr {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  }
+</style>
 </head>
 <body>
+<img id="bg-layer" src="BG_2.jpg" alt="">
+<div id="bg-dim"></div>
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -90,7 +129,7 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
-		else if (fwNum == 14.00) {
+        else if (fwNum == 14.00) {
             var script = document.createElement('script');
             script.type = 'module';
             script.src = "slopkit/jb2.js";
