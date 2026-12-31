@@ -1,0 +1,19 @@
+CACHE MANIFEST
+# g2all PS4 Host cache build 2026-12-31
+
+CACHE:
+BG_2.jpg
+672.js
+cache.html
+index.html
+payload.bin
+wobkot/kernel.js
+wobkot/main.js
+wobkot/misc.js
+wobkot/userland.js
+wobkot/worker.js
+wobkot/ps4/afterglow.js
+wobkot/ps4/impl.js
+
+NETWORK:
+*
